@@ -61,6 +61,8 @@ install/
 
 ## C++ Style
 
+- Header files are for declarations and definitions only when required by C++ language constructs such as templates. Keep function and logic implementations in `.cpp` files.
+- Do not define methods, callbacks, or executable logic in headers. Keep header bodies declaration-only unless an implementation is unavoidable for a template.
 - Use descriptive names for parameters, members, callbacks, requests, responses, and intermediate values.
 - Use explicit `this->` for inherited `rclcpp::Node` API calls and callback binding. Do not add `this->` to ordinary member-field or helper-method access.
 - Keep headers declarative. Avoid callback lambdas or nontrivial method implementations in headers unless a template requires its definition there.
