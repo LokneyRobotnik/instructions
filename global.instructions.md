@@ -19,6 +19,49 @@ applyTo: "**"
 - Keep tests with the package. Update its README when adding or changing public parameters, interfaces, launch behavior, or workflows.
 - Declare runtime and build dependencies in the package manifest and build configuration. Do not rely on dependencies being present transitively.
 
+## README Generation
+
+- Explain how the package works and list all of its functionalities.
+- Document how to launch each node and interact with its ROS 2 services, actions, and topics from a terminal, with commands and examples based on the actual interfaces. For non-ROS 2 packages, document scripts and other supported terminal interaction methods instead.
+- If the repository contains Dockerfiles, include the following Docker installation and configuration section. Also explain how to build, start, stop, and configure the repository's containers using its actual Docker Compose files, where available; do not invent commands or configuration options.
+
+````markdown
+## Docker Installation and Configuration
+
+To set up Docker, follow the instructions below.
+
+Firstly, install Docker Engine on Ubuntu following instructions from the [Docker Manual](https://docs.docker.com/engine/install/ubuntu/).
+
+Next, add your user to the Docker group:
+
+```bash
+getent group docker || sudo groupadd docker
+sudo usermod -aG docker "${USER}"
+newgrp docker
+docker run hello-world
+```
+
+Membership in the Docker group grants root-level privileges. If permissions are still not working properly, check the Docker socket ownership and group permissions. The following command makes the socket accessible to all local users and grants them root-equivalent Docker access; use it only if you understand and accept that risk:
+
+```bash
+sudo chmod 666 /var/run/docker.sock
+```
+
+To access private GitHub repositories, create a dedicated SSH key:
+
+```bash
+mkdir -p ~/.ssh
+cd ~/.ssh
+ssh-keygen -t ed25519 -C "email@robotnik.es"
+```
+
+Use your email address in place of the example. Name the key `docker_no_pass` and press Enter when prompted for a passphrase. A key without a passphrase can be used by anyone who obtains the private key, so protect the file carefully. Add the generated public key to your GitHub account using the [GitHub guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account). With an SSH agent running, add the key:
+
+```bash
+ssh-add ~/.ssh/docker_no_pass
+```
+````
+
 ## Package `.gitignore`
 
 - When creating a package, ensure its root contains a `.gitignore`. Create one with the canonical rules below if it is missing.
